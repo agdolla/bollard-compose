@@ -62,7 +62,8 @@ pub fn config_hash(service: &ServiceConfig) -> String {
     let serialized = serde_json::to_string(service).unwrap_or_default();
     let mut hasher = Sha256::new();
     hasher.update(serialized.as_bytes());
-    format!("{:x}", hasher.finalize())
+    let result = hasher.finalize();
+    hex::encode(result)
 }
 
 /// Extract a map of service name → list of containers from a flat container list.

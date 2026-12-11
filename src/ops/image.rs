@@ -1,4 +1,4 @@
-use bollard::Docker;
+use bollard::{Docker, query_parameters::InspectImageOptionsBuilder};
 use futures_util::StreamExt;
 use tracing::{debug, info};
 
@@ -6,7 +6,8 @@ use crate::error::{ComposeError, Result};
 
 /// Check if an image exists locally.
 pub async fn image_exists(docker: &Docker, image: &str) -> bool {
-    docker.inspect_image(image).await.is_ok()
+    let options = InspectImageOptionsBuilder::default().build();
+    docker.inspect_image(image, Some(options)).await.is_ok()
 }
 
 /// Pull an image from a registry. Streams progress and returns when complete.
